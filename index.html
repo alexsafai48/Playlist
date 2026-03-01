@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Demonstration for play-list-project" />
+  <title>play-list-project</title>
+
+  <style>
+    /* ── Page-level reset and layout ── */
+    :root, html, body {
+      margin: var(--ddd-spacing-0);
+      padding: var(--ddd-spacing-0);
+      background-color: var(--ddd-theme-default-limestoneMaxLight);
+      font-family: var(--ddd-font-navigation);
+    }
+
+    #demo {
+      max-width: 960px;
+      margin: var(--ddd-spacing-8) auto;
+      padding: 0 var(--ddd-spacing-4);
+    }
+
+    h1 {
+      font-size: var(--ddd-font-size-xl);
+      color: var(--ddd-theme-default-nittanyNavy);
+      margin-bottom: var(--ddd-spacing-2);
+    }
+
+    h2 {
+      font-size: var(--ddd-font-size-s);
+      color: var(--ddd-theme-default-coalyGray);
+      font-weight: var(--ddd-font-weight-regular);
+      margin-bottom: var(--ddd-spacing-6);
+    }
+
+    play-list-project {
+      display: block;
+      margin-bottom: var(--ddd-spacing-8);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="demo">
+    <h1>play-list-project</h1>
+    <h2>
+      A playlist carousel — use the arrows or dots to navigate.
+      Starts on slide 4 (index="3").
+    </h2>
+
+    <!--
+      index="3" means the carousel opens on the 4th slide (0-based array index).
+      Add more <play-list-slide> tags here and a new dot appears automatically.
+    -->
+    <play-list-project index="3">
+
+      <play-list-slide
+        top-heading="Chapter 1"
+        second-heading="Introduction to Web Components"
+      >
+        <p>
+          Web components are a suite of browser APIs that let you create reusable,
+          encapsulated HTML elements. They consist of three core technologies:
+          Custom Elements, Shadow DOM, and HTML Templates.
+        </p>
+        <p>
+          Custom Elements let you define your own HTML tags with their own
+          behavior. Shadow DOM provides encapsulation so your component's
+          styles and markup don't bleed out or get overridden by external CSS.
+        </p>
+        <p>
+          Together they form the backbone of frameworks like Lit — which is what
+          we're using here via the HAX/DDD design system.
+        </p>
+      </play-list-slide>
+
+      <play-list-slide
+        top-heading="Chapter 2"
+        second-heading="Understanding the Light DOM"
+      >
+        <p>
+          The Light DOM is simply the regular children you write inside your
+          custom element tag in HTML. Unlike Shadow DOM, it is visible in the
+          browser's DevTools as normal DOM nodes.
+        </p>
+        <p>
+          Using a <code>&lt;slot&gt;</code> inside a Shadow DOM template lets you
+          <em>project</em> those Light DOM children into a specific location in
+          your shadow tree — without moving or cloning them.
+        </p>
+        <p>
+          This means you can count slides with
+          <code>this.querySelectorAll("play-list-slide")</code> and the browser
+          still renders them through the shadow slot.
+        </p>
+      </play-list-slide>
+
+      <play-list-slide
+        top-heading="Chapter 3"
+        second-heading="Unidirectional Data Flow"
+      >
+        <p>
+          Unidirectional data flow is a state management pattern where data
+          moves in one predictable direction: parent → child via properties,
+          and child → parent via events.
+        </p>
+        <p>
+          In this component, clicking a dot fires a <code>CustomEvent</code>
+          called <strong>play-list-index-changed</strong> that bubbles up to
+          <code>play-list-project</code>.  The parent then updates its
+          <code>index</code> property, which flows back down to re-render the
+          dots and scroll the container.
+        </p>
+        <p>
+          This pattern keeps the single source of truth in one place and makes
+          the component predictable and easy to debug.
+        </p>
+      </play-list-slide>
+
+      <play-list-slide
+        top-heading="Chapter 4"
+        second-heading="DDD Design System Tokens"
+      >
+        <p>
+          The HAX DDD (Design, Develop, Deploy) design system exposes CSS custom
+          properties for spacing, color, typography, radius, and shadow.
+        </p>
+        <p>
+          Examples used in this project:
+        </p>
+        <ul>
+          <li><strong>Colors:</strong> <code>--ddd-theme-default-pughBlue</code>, <code>--ddd-theme-default-nittanyNavy</code></li>
+          <li><strong>Spacing:</strong> <code>--ddd-spacing-4</code> (16 px grid)</li>
+          <li><strong>Radius:</strong> <code>--ddd-radius-lg</code></li>
+          <li><strong>Shadow:</strong> <code>--ddd-boxShadow-sm</code></li>
+          <li><strong>Font size:</strong> <code>--ddd-font-size-xs</code>, <code>--ddd-font-size-l</code></li>
+        </ul>
+        <p>
+          Using design tokens keeps the UI consistent and lets the system-wide
+          theme update every component at once.
+        </p>
+      </play-list-slide>
+
+    </play-list-project>
+  </div>
+
+  <!-- Load the wrapper element; it imports play-list-slide.js internally -->
+  <script type="module" src="./play-list-project.js"></script>
+</body>
+</html>
